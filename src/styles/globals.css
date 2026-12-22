@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/* Dark mode is the `dark` class on <html>, set by the theme toggle, never by the OS. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --line: #e3e3e8;
+  --card: #f5f5f7;
+  --surface: #ffffff;
+  --red: #c8102e;
+  --tile: #e6e6ea;
+  --pic: #e8e8ed;
+  --frame: #c7c7cc;
+  --pat: #d9d9de;
+  --dash: #d2d2d7;
+  --land: #e3e3e8;
+  --hl: #f6cfd5;
+  /* Secondary text on red: the same in both themes. */
+  --on-red: #ffe3e6;
+  /* Map route and city dots: the same red in both themes. */
+  --route: #c8102e;
+
+  --font-body: var(--font-plex-sans), system-ui, sans-serif;
+  --leading-body: 1.6;
+  --leading-heading: 1.08;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --bg: #000000;
+  --ink: #f5f5f7;
+  --muted: #a1a1a6;
+  --line: #2c2c2e;
+  --card: #161617;
+  --surface: #232325;
+  --red: #e8364a;
+  --tile: #3a3a3c;
+  --pic: #232325;
+  --frame: #48484a;
+  --pat: #2f2f31;
+  --dash: #3a3a3c;
+  --land: #29292b;
+  --hl: #5a1a24;
+}
+
+:root:lang(ar) {
+  --font-body: var(--font-plex-arabic), var(--font-plex-sans), system-ui, sans-serif;
+  --leading-body: 1.75;
+  --leading-heading: 1.25;
+}
+
+@theme inline {
+  /* Drop Tailwind's palette: only the design tokens exist as colours. */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-surface: var(--surface);
+  --color-red: var(--red);
+  --color-tile: var(--tile);
+  --color-pic: var(--pic);
+  --color-frame: var(--frame);
+  --color-pat: var(--pat);
+  --color-dash: var(--dash);
+  --color-land: var(--land);
+  --color-hl: var(--hl);
+  --color-on-red: var(--on-red);
+  --color-route: var(--route);
+
+  --font-sans: var(--font-body);
+  --font-arabic: var(--font-plex-arabic), sans-serif;
+  --font-wordmark: var(--font-quicksand), var(--font-plex-sans), sans-serif;
+
+  /* Custom text and radius names are also registered in src/lib/cn.ts. */
+  --text-hero: clamp(38px, 5.4vw, 66px);
+  --text-title: clamp(30px, 4vw, 46px);
+  --text-lead: 17px;
+
+  --radius-card: 24px;
+  --radius-panel: 28px;
+
+  /* 450px, 861px and 1181px. The design has 421px, too narrow for the Arabic header. */
+  --breakpoint-xs: 28.125rem;
+  --breakpoint-nav: 53.8125rem;
+  --breakpoint-wide: 73.8125rem;
+
+  /* One dash period (2 + 7) twice, so the dots flow towards Dubai without a jump. */
+  --animate-route: route 1.4s linear infinite;
+
+  /* Partners ribbon: each of the two tracks moves by its own width. */
+  --animate-ribbon: ribbon 70s linear infinite;
+  --animate-ribbon-rtl: ribbon-rtl 70s linear infinite;
+
+  @keyframes ribbon {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes ribbon-rtl {
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes route {
+    to {
+      stroke-dashoffset: -18;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: var(--leading-body);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    line-height: var(--leading-heading);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
+  }
+}
+
+/* Page gutter, full-width band and centred content column. */
+@utility gutter {
+  padding-inline: max(5vw, 16px);
+}
+
+@utility band {
+  padding-block: clamp(48px, 7vw, 104px);
+  padding-inline: max(5vw, 16px);
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+/* Theme toggle: ThemeToggle.tsx animates the circle on the new snapshot. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

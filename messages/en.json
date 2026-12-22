@@ -1,0 +1,89 @@
+{
+  "metadata": {
+    "title": "iThing Smart Business Solutions",
+    "description": "Digital transformation, AI and systems integration, delivered by a bilingual team that knows the region's businesses and institutions."
+  },
+  "nav": {
+    "main": "Main",
+    "footer": "Footer",
+    "home": "iThing home",
+    "skip": "Skip to content",
+    "services": "Services",
+    "process": "How we work",
+    "work": "Work",
+    "partners": "Partners",
+    "contact": "Contact",
+    "bookCall": "Book a call"
+  },
+  "theme": {
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme"
+  },
+  "footer": {
+    "linkedin": "LinkedIn",
+    "copyright": "© {year} iThing Smart Business Solutions"
+  },
+  "hero": {
+    "kicker": "Smart business solutions since 2016",
+    "title": "Building tomorrow's systems, from Amman to Dubai.",
+    "lead": "Digital transformation, AI and systems integration, delivered by a bilingual team that knows the region's businesses and institutions.",
+    "bookConsultation": "Book a consultation",
+    "exploreServices": "Explore services",
+    "map": {
+      "label": "Map of the region with the iThing logo on the route between the Amman and Dubai offices",
+      "amman": "Amman",
+      "ammanRole": "Headquarters",
+      "dubai": "Dubai",
+      "dubaiRole": "UAE office"
+    }
+  },
+  "stats": {
+    "label": "Key figures"
+  },
+  "services": {
+    "title": "What we do",
+    "lead": "Six practices, one team. We help organisations modernise, connect and get value from their technology.",
+    "discuss": "Discuss this"
+  },
+  "process": {
+    "title": "How we work",
+    "lead": "A clear path from first conversation to long-term support, with one accountable team throughout."
+  },
+  "work": {
+    "title": "Selected work",
+    "lead": "Each card leads with the result, then the industry and what we built.",
+    "placeholderNote": "Layout placeholders: replace with real projects, results and client approval."
+  },
+  "partners": {
+    "title": "Our partners",
+    "lead": "Public and private sector organisations across Jordan and the Gulf that we work alongside.",
+    "label": "Partners",
+    "placeholderNote": "Sample partners for layout only: replace with confirmed partners and their approved logos."
+  },
+  "contact": {
+    "title": "Let's talk about your project",
+    "lead": "Tell us what you're working on. We usually reply within one business day.",
+    "whatsapp": "WhatsApp"
+  },
+  "contactForm": {
+    "name": "Full name",
+    "email": "Work email",
+    "phone": "Phone (optional)",
+    "interest": "Interested in",
+    "notSure": "Not sure yet",
+    "message": "Message",
+    "submit": "Send message",
+    "sent": "Thanks, we have received your message.",
+    "notConnected": "Thanks, this is a front-end demo, so nothing was sent. Connect the form to your backend to receive messages.",
+    "errors": {
+      "name": "Enter your name.",
+      "email": "Enter a valid email address.",
+      "message": "Write a short message.",
+      "failed": "Your message was not sent. Please try again, or email us."
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to home"
+  }
+}
