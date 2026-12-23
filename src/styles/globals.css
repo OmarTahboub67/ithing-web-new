@@ -86,17 +86,54 @@
   --radius-card: 24px;
   --radius-panel: 28px;
 
-  /* 450px, 861px and 1181px. The design has 421px, too narrow for the Arabic header. */
+  /* 450px, 861px, 1088px (full menu) and 1360px (Arabic name by the logo). */
   --breakpoint-xs: 28.125rem;
   --breakpoint-nav: 53.8125rem;
-  --breakpoint-wide: 73.8125rem;
+  --breakpoint-menu: 68rem;
+  --breakpoint-wide: 85rem;
 
   /* One dash period (2 + 7) twice, so the dots flow towards Dubai without a jump. */
   --animate-route: route 1.4s linear infinite;
 
+  @keyframes route {
+    to {
+      stroke-dashoffset: -18;
+    }
+  }
+
   /* Partners ribbon: each of the two tracks moves by its own width. */
   --animate-ribbon: ribbon 70s linear infinite;
   --animate-ribbon-rtl: ribbon-rtl 70s linear infinite;
+
+  --animate-deck-leave: deck-leave 0.65s ease-in-out;
+  --animate-deck-enter: deck-enter 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* The front card flies off to the side, then slips in at the back. */
+  @keyframes deck-leave {
+    0% {
+      z-index: 10;
+      transform: none;
+      opacity: 1;
+    }
+    55% {
+      z-index: 10;
+      transform: translateX(var(--deck-side)) rotate(var(--deck-tilt));
+      opacity: 0;
+    }
+    56% {
+      z-index: 0;
+      transform: translateY(0) scale(0.86);
+      opacity: 0;
+    }
+  }
+
+  @keyframes deck-enter {
+    from {
+      z-index: 10;
+      transform: translateX(var(--deck-side)) rotate(var(--deck-tilt));
+      opacity: 0;
+    }
+  }
 
   @keyframes ribbon {
     to {
@@ -109,18 +146,17 @@
       transform: translateX(100%);
     }
   }
-
-  @keyframes route {
-    to {
-      stroke-dashoffset: -18;
-    }
-  }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 76px;
+  }
+
+  /* The page behind an open dialog does not scroll. */
+  html:has(dialog:modal) {
+    overflow: hidden;
   }
 
   body {

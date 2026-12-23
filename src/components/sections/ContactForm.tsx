@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 import { submitLead, type Lead, type LeadResult } from "@/lib/leads";
@@ -10,7 +10,6 @@ type InvalidField = "name" | "email" | "message";
 type Status = "idle" | "sending" | "failed" | LeadResult;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const ERROR_ID = "contact-form-error";
 
 const fieldStyles =
   "min-h-[46px] w-full rounded-xl border border-line bg-surface px-3.5 py-[11px] text-base/(--leading-body) text-ink focus:border-transparent focus:outline-2 focus:outline-offset-1 focus:outline-red";
@@ -22,12 +21,14 @@ function findInvalidField(lead: Lead): InvalidField | null {
   return null;
 }
 
+/** The full form, or without `interests` a short one: name, email, message. */
 export function ContactForm({
   interests,
 }: {
-  interests: { id: string; title: string }[];
+  interests?: { id: string; title: string }[];
 }) {
   const t = useTranslations("contactForm");
+  const errorId = useId();
   const [invalid, setInvalid] = useState<InvalidField | null>(null);
   const [status, setStatus] = useState<Status>("idle");
 
@@ -73,7 +74,7 @@ export function ContactForm({
   const validation = (field: InvalidField) => ({
     required: true,
     "aria-invalid": invalid === field,
-    "aria-describedby": invalid === field ? ERROR_ID : undefined,
+    "aria-describedby": invalid === field ? errorId : undefined,
   });
 
   return (
@@ -81,7 +82,11 @@ export function ContactForm({
       noValidate
       onSubmit={handleSubmit}
       onInput={clearErrors}
-      className="grid gap-4 rounded-card border border-line bg-card p-[clamp(22px,3vw,36px)] min-[521px]:grid-cols-2"
+      className={cn(
+        "grid gap-4 min-[521px]:grid-cols-2",
+        interests &&
+          "rounded-card border border-line bg-card p-[clamp(22px,3vw,36px)]",
+      )}
     >
       <Field label={t("name")}>
         <input
@@ -100,25 +105,29 @@ export function ContactForm({
           {...validation("email")}
         />
       </Field>
-      <Field label={t("phone")}>
-        <input
-          name="phone"
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          className={fieldStyles}
-        />
-      </Field>
-      <Field label={t("interest")}>
-        <select name="interest" className={fieldStyles}>
-          <option value="">{t("notSure")}</option>
-          {interests.map((interest) => (
-            <option key={interest.id} value={interest.id}>
-              {interest.title}
-            </option>
-          ))}
-        </select>
-      </Field>
+      {interests && (
+        <>
+          <Field label={t("phone")}>
+            <input
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              className={fieldStyles}
+            />
+          </Field>
+          <Field label={t("interest")}>
+            <select name="interest" className={fieldStyles}>
+              <option value="">{t("notSure")}</option>
+              {interests.map((interest) => (
+                <option key={interest.id} value={interest.id}>
+                  {interest.title}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </>
+      )}
       <Field label={t("message")} className="col-span-full">
         <textarea
           name="message"
@@ -127,7 +136,7 @@ export function ContactForm({
         />
       </Field>
       <p
-        id={ERROR_ID}
+        id={errorId}
         role="alert"
         className="col-span-full min-h-[1em] text-sm/(--leading-body) text-red"
       >

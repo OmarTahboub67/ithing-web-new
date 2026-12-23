@@ -1,10 +1,12 @@
+import type { IndustryId, ServiceLineId } from "./taxonomy";
 import type { Localized } from "./types";
 
 export type CaseEntry = {
   id: string;
   /** Not a real project yet: dashed border, and a note under the cards. */
   placeholder: boolean;
-  industry: Localized;
+  industry: IndustryId;
+  service: ServiceLineId;
   result: Localized;
   title: Localized;
   summary: Localized;
@@ -21,7 +23,8 @@ export const cases: CaseEntry[] = [
   {
     id: "government",
     placeholder: true,
-    industry: { en: "Government", ar: "القطاع الحكومي" },
+    industry: "government",
+    service: "digital-transformation",
     result,
     title: { en: "Integration platform", ar: "منصة تكامل" },
     summary,
@@ -29,7 +32,8 @@ export const cases: CaseEntry[] = [
   {
     id: "financial-services",
     placeholder: true,
-    industry: { en: "Financial services", ar: "الخدمات المالية" },
+    industry: "banking-finance",
+    service: "data-ai",
     result,
     title: { en: "Data and BI platform", ar: "منصة بيانات وذكاء أعمال" },
     summary,
@@ -37,7 +41,8 @@ export const cases: CaseEntry[] = [
   {
     id: "retail",
     placeholder: true,
-    industry: { en: "Retail", ar: "التجزئة" },
+    industry: "retail",
+    service: "cloud-infrastructure",
     result,
     title: { en: "Cloud migration", ar: "الانتقال إلى السحابة" },
     summary,

@@ -1,42 +1,24 @@
-import { useTranslations } from "next-intl";
-import { buttonStyles } from "@/components/ui/button";
-import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/cn";
+import { getLocale } from "next-intl/server";
+import { getNavigation } from "@/lib/content";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { Logo } from "./Logo";
+import { MainNav } from "./MainNav";
+import { MobileMenu } from "./MobileMenu";
+import { TalkToExpert } from "./TalkToExpert";
 import { ThemeToggle } from "./ThemeToggle";
 
-const NAV_ITEMS = ["services", "process", "work", "partners", "contact"] as const;
-
-export function Header() {
-  const t = useTranslations("nav");
+export async function Header() {
+  const navigation = await getNavigation(await getLocale());
 
   return (
     <header className="gutter sticky top-0 z-10 border-b border-line bg-bg/92 backdrop-blur-sm">
-      <div className="wrap flex min-h-[68px] items-center gap-3 nav:gap-4 wide:gap-6">
+      <div className="wrap flex min-h-[68px] items-center gap-3 menu:gap-4">
         <Logo showArabicName />
-        <nav
-          aria-label={t("main")}
-          className="ms-auto hidden gap-4 nav:flex wide:gap-6"
-        >
-          {NAV_ITEMS.map((item) => (
-            <Link
-              key={item}
-              href={{ pathname: "/", hash: item }}
-              className="font-medium whitespace-nowrap text-muted hover:text-ink"
-            >
-              {t(item)}
-            </Link>
-          ))}
-        </nav>
-        <ThemeToggle className="ms-auto nav:ms-0" />
-        <LanguageSwitch />
-        <Link
-          href={{ pathname: "/", hash: "contact" }}
-          className={cn(buttonStyles({ size: "compact" }), "hidden xs:inline-flex")}
-        >
-          {t("bookCall")}
-        </Link>
+        <MainNav entries={navigation} />
+        <ThemeToggle className="ms-auto menu:ms-0" />
+        <LanguageSwitch className="hidden xs:inline-flex" />
+        <TalkToExpert size="compact" className="hidden min-[581px]:inline-flex" />
+        <MobileMenu entries={navigation} />
       </div>
     </header>
   );

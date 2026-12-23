@@ -40,7 +40,7 @@ export default async function LocaleLayout({
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  const [t, { theme }] = await Promise.all([
+  const [t, { nav, theme, expert, contactForm }] = await Promise.all([
     getTranslations("nav"),
     getMessages(),
   ]);
@@ -51,6 +51,7 @@ export default async function LocaleLayout({
       lang={locale}
       dir={getDirection(locale)}
       className={fontVariables}
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
@@ -58,7 +59,7 @@ export default async function LocaleLayout({
       </head>
       <body className="flex min-h-dvh flex-col">
         {/* Only the messages that client components use. */}
-        <NextIntlClientProvider messages={{ theme }}>
+        <NextIntlClientProvider messages={{ nav, theme, expert, contactForm }}>
           <a
             href="#main"
             className="sr-only z-20 rounded-full bg-surface px-5 py-2 font-medium focus:not-sr-only focus:fixed focus:start-4 focus:top-4"

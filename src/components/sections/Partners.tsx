@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { SectionHeader } from "@/components/ui/section-header";
+import { PageIntro } from "@/components/ui/page-intro";
 import { cn } from "@/lib/cn";
 import { getPartners } from "@/lib/content";
 
@@ -12,10 +12,10 @@ export async function Partners() {
   ]);
 
   return (
-    <section id="partners" className="band overflow-hidden bg-card px-0">
+    <section className="band overflow-hidden px-0 pt-[clamp(36px,5vw,72px)]">
       <div className="gutter">
         <div className="wrap">
-          <SectionHeader title={t("title")} lead={t("lead")} />
+          <PageIntro title={t("title")} lead={t("lead")} />
         </div>
       </div>
       {/* Focusable, so keyboard users can pause it, or scroll it when static. */}

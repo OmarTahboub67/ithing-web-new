@@ -6,7 +6,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { SectionHeader } from "@/components/ui/section-header";
+import { TalkToExpert } from "@/components/layout/TalkToExpert";
+import { PageIntro } from "@/components/ui/page-intro";
 import type { StepEntry } from "@/content/process";
 import { getSteps } from "@/lib/content";
 
@@ -24,9 +25,9 @@ export async function Process() {
   ]);
 
   return (
-    <section id="process" className="band border-y border-line bg-card">
+    <section className="band pt-[clamp(36px,5vw,72px)]">
       <div className="wrap">
-        <SectionHeader title={t("title")} lead={t("lead")} />
+        <PageIntro title={t("title")} lead={t("lead")} />
         <div className="relative">
           {/* The dashed line that joins the dots. */}
           <div className="absolute inset-x-7 top-[27px] hidden border-t-2 border-dashed border-line min-[801px]:block" />
@@ -39,14 +40,17 @@ export async function Process() {
                   <div className="mb-[18px] grid size-14 place-items-center rounded-full border border-line bg-bg text-red group-last:border-red group-last:bg-red group-last:text-white">
                     <Icon aria-hidden strokeWidth={1.6} className="size-[26px]" />
                   </div>
-                  <h3 className="mb-1.5 text-xl/(--leading-heading)">
+                  <h2 className="mb-1.5 text-xl/(--leading-heading)">
                     {step.title}
-                  </h3>
+                  </h2>
                   <p className="text-muted">{step.summary}</p>
                 </li>
               );
             })}
           </ol>
+        </div>
+        <div className="mt-[clamp(36px,5vw,64px)]">
+          <TalkToExpert />
         </div>
       </div>
     </section>

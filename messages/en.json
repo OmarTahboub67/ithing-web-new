@@ -9,23 +9,28 @@
     "home": "iThing home",
     "skip": "Skip to content",
     "services": "Services",
-    "process": "How we work",
-    "work": "Work",
+    "work": "Case Studies",
     "partners": "Partners",
-    "contact": "Contact",
-    "bookCall": "Book a call"
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "process": "How we work",
+    "contact": "Contact"
   },
   "theme": {
     "toDark": "Switch to dark theme",
     "toLight": "Switch to light theme"
+  },
+  "expert": {
+    "button": "Talk to an Expert",
+    "lead": "Tell us briefly what you need, and we'll get back to you.",
+    "close": "Close"
   },
   "footer": {
     "linkedin": "LinkedIn",
     "copyright": "© {year} iThing Smart Business Solutions"
   },
   "hero": {
-    "kicker": "Smart business solutions since 2016",
-    "title": "Building tomorrow's systems, from Amman to Dubai.",
+    "title": "Building tomorrow's systems.",
     "lead": "Digital transformation, AI and systems integration, delivered by a bilingual team that knows the region's businesses and institutions.",
     "bookConsultation": "Book a consultation",
     "exploreServices": "Explore services",
@@ -48,11 +53,6 @@
   "process": {
     "title": "How we work",
     "lead": "A clear path from first conversation to long-term support, with one accountable team throughout."
-  },
-  "work": {
-    "title": "Selected work",
-    "lead": "Each card leads with the result, then the industry and what we built.",
-    "placeholderNote": "Layout placeholders: replace with real projects, results and client approval."
   },
   "partners": {
     "title": "Our partners",
@@ -81,6 +81,30 @@
       "message": "Write a short message.",
       "failed": "Your message was not sent. Please try again, or email us."
     }
+  },
+  "projectDeck": {
+    "label": "Our products and projects",
+    "product": "Product",
+    "project": "Project",
+    "sample": "Sample",
+    "visit": "Visit <site></site>",
+    "previous": "Previous project",
+    "next": "Next project",
+    "position": "{current} of {total}"
+  },
+  "caseStudies": {
+    "title": "Case Studies",
+    "lead": "Browse our work by industry and service.",
+    "industry": "Industry",
+    "service": "Service",
+    "all": "All",
+    "results": "{count, plural, one {# case study} other {# case studies}}",
+    "empty": "No case studies match these filters yet.",
+    "clear": "Clear filters",
+    "placeholderNote": "Layout placeholders: replace with real projects, results and client approval."
+  },
+  "pending": {
+    "text": "We're preparing this page. In the meantime, our team is happy to answer your questions."
   },
   "notFound": {
     "title": "Page not found",

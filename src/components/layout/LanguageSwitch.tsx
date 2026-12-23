@@ -7,7 +7,8 @@ import { cn } from "@/lib/cn";
 
 const LANGUAGE_NAMES = { en: "English", ar: "العربية" } as const;
 
-export function LanguageSwitch() {
+/** Opens the same page in the other language. */
+export function LanguageSwitch({ className }: { className?: string }) {
   const other = useLocale() === "ar" ? "en" : "ar";
   const pathname = usePathname();
 
@@ -18,9 +19,15 @@ export function LanguageSwitch() {
       href={getPathname({ href: pathname, locale: other })}
       hrefLang={other}
       lang={other}
+      onClick={(event) => {
+        // Keep filters and the current section too.
+        event.currentTarget.search = window.location.search;
+        event.currentTarget.hash = window.location.hash;
+      }}
       className={cn(
         buttonStyles({ variant: "quiet", size: "compact" }),
         other === "ar" && "font-arabic",
+        className,
       )}
     >
       {LANGUAGE_NAMES[other]}
